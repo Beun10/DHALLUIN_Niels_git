@@ -19,4 +19,5 @@ func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
 	arrow_list.append(new_arrow)
 	new_arrow.position = initial_arrow_position + arrow_position_offset * arrow_list.find(new_arrow)
+	new_arrow.spawn()
 	add_child(new_arrow)

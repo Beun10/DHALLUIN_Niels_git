@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://bb1x54ng5gf2p"]
 
 [ext_resource type="Texture2D" uid="uid://ciygog1amnhkk" path="res://Sprites/Square.png" id="1_2u0bd"]
+[ext_resource type="Script" uid="uid://e5mlqq72si8r" path="res://Scripts/arrow.gd" id="1_h5x2m"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5paiy"]
 font_size = 64
 font_color = Color(0, 0.003921569, 0, 1)
 
 [node name="Arrow" type="Node2D" unique_id=1172252964]
+script = ExtResource("1_h5x2m")
+arrow_text = Array[String](["<-", "->", "^", "V"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=905265052]
 scale = Vector2(0.3, 0.3)
