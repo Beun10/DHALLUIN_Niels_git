@@ -22,3 +22,14 @@ func spawn() -> void:
 	var random_number:int = randi_range(0, arrow_type.size()-1)
 	type = random_number
 	label.text = arrow_text[random_number]
+
+func handle_input() -> bool:
+	if  Input.is_action_just_pressed("Left") && type == arrow_type.LEFT:
+		return true
+	if  Input.is_action_just_pressed("Right") && type == arrow_type.RIGHT:
+		return true
+	if  Input.is_action_just_pressed("Up") && type == arrow_type.UP:
+		return true	
+	if  Input.is_action_just_pressed("Down") && type == arrow_type.DOWN:
+		return true
+	return false

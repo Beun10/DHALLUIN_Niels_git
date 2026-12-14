@@ -15,6 +15,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func _unhandled_input(event: InputEvent) -> void:
+	if arrow_list[0].handle_input():
+		print(true)
+
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
 	arrow_list.append(new_arrow)
