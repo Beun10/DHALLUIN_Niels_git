@@ -17,7 +17,10 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if arrow_list[0].handle_input():
-		print(true)
+		arrow_list[0].queue_free()
+		arrow_list.remove_at(0)
+		add_arrow()
+		update_arrow_position()
 
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
@@ -25,3 +28,7 @@ func add_arrow() -> void:
 	new_arrow.position = initial_arrow_position + arrow_position_offset * arrow_list.find(new_arrow)
 	new_arrow.spawn()
 	add_child(new_arrow)
+
+func update_arrow_position() -> void:
+	for new_arrow: Node in arrow_list:
+		new_arrow.position = initial_arrow_position + arrow_position_offset * arrow_list.find(new_arrow)
