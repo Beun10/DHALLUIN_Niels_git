@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://ck1nnarvcvrjb"]
 
 [ext_resource type="Script" uid="uid://bj68unfnsfjia" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://bb1x54ng5gf2p" path="res://Scenes/arrow.tscn" id="2_bo1nx"]
 
 [node name="Node" type="Node" unique_id=399753992]
 script = ExtResource("1_jjgbg")
+arrow = ExtResource("2_bo1nx")
+initial_arrow_position = Vector2(600, 400)
+arrow_position_offset = Vector2(100, 0)
