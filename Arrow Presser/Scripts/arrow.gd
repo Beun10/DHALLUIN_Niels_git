@@ -7,6 +7,8 @@ enum arrow_type { LEFT, RIGHT, UP, DOWN}
 @onready var label: Label = $Label
 var type : arrow_type
 
+@export var active_size: Vector2
+@export var inactive_size: Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

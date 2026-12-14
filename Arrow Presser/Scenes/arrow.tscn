@@ -10,6 +10,8 @@ font_color = Color(0, 0.003921569, 0, 1)
 [node name="Arrow" type="Node2D" unique_id=1172252964]
 script = ExtResource("1_h5x2m")
 arrow_text = Array[String](["<-", "->", "^", "V"])
+active_size = Vector2(1.8, 1.8)
+inactive_size = Vector2(1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=905265052]
 scale = Vector2(0.3, 0.3)
