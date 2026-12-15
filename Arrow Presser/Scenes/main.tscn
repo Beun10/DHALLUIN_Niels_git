@@ -13,6 +13,8 @@ script = ExtResource("1_jjgbg")
 arrow = ExtResource("2_bo1nx")
 initial_arrow_position = Vector2(600, 400)
 arrow_position_offset = Vector2(100, 0)
+max_time = 3.0
+arrow_bonus_time = 0.4
 
 [node name="Button" type="Button" parent="." unique_id=58262085]
 layout_mode = 0
@@ -24,9 +26,10 @@ text = "Start"
 
 [node name="TimerLabel" type="Label" parent="." unique_id=1055490030]
 layout_mode = 0
-offset_left = 600.0
-offset_right = 640.0
-offset_bottom = 23.0
+offset_left = 575.0
+offset_top = 200.0
+offset_right = 615.0
+offset_bottom = 223.0
 label_settings = SubResource("LabelSettings_bo1nx")
 
 [node name="Timer" type="Timer" parent="." unique_id=913173917]
