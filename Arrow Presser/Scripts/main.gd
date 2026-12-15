@@ -5,7 +5,10 @@ var arrow_list: Array = []
 @export var initial_arrow_position: Vector2
 @export var arrow_position_offset: Vector2
 @onready var button: Button = $Button
+@onready var timer_label: Label = $TimerLabel
+@onready var timer: Timer = $Timer
 
+var is_game_starting: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -13,7 +16,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if is_game_starting:
+		timer_label.text = str(int(timer.time_left))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if arrow_list.size() > 0:
@@ -38,11 +42,15 @@ func update_arrow_position() -> void:
 			new_arrow.scale = new_arrow.inactive_size
 
 func start_game():
-	button.visible = false
+	timer_label.visible = false
+	is_game_starting = false
 	for i in range(0, 6):
 		add_arrow()
 	
 
 func _on_button_pressed() -> void:
-	await get_tree().create_timer(2).timeout
+	is_game_starting = true
+	button.visible = false
+	timer.start()
+	await timer.timeout
 	start_game()

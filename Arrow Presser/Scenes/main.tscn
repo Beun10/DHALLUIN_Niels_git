@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bj68unfnsfjia" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://bb1x54ng5gf2p" path="res://Scenes/arrow.tscn" id="2_bo1nx"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_bo1nx"]
+font_size = 32
+
 [node name="Node" type="Control" unique_id=918275394]
 layout_mode = 3
 anchors_preset = 0
@@ -18,5 +21,15 @@ offset_top = 300.0
 offset_right = 635.0
 offset_bottom = 345.0
 text = "Start"
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1055490030]
+layout_mode = 0
+offset_left = 600.0
+offset_right = 640.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_bo1nx")
+
+[node name="Timer" type="Timer" parent="." unique_id=913173917]
+wait_time = 3.0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
