@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bb1x54ng5gf2p" path="res://Scenes/arrow.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://cexti2hvmkwd6" path="res://Scripts/difficulty_manager.gd" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://cgqgotakyeluc" path="res://Classes/DifficultyLevel.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://b5yik8wuaoex8" path="res://Scripts/arrow_manager.gd" id="4_kry3j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bo1nx"]
 font_size = 32
@@ -39,9 +40,6 @@ metadata/_custom_type_script = "uid://cgqgotakyeluc"
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_jjgbg")
-arrow = ExtResource("2_bo1nx")
-initial_arrow_position = Vector2(600, 400)
-arrow_position_offset = Vector2(100, 0)
 max_time = 3.0
 arrow_bonus_time = 0.4
 
@@ -94,6 +92,12 @@ offset_top = -4.0
 offset_right = 40.0
 offset_bottom = 19.0
 grow_vertical = 2
+
+[node name="ArrowManager" type="Node" parent="." unique_id=852130340]
+script = ExtResource("4_kry3j")
+arrow = ExtResource("2_bo1nx")
+initial_arrow_position = Vector2(600, 400)
+arrow_position_offset = Vector2(100, 0)
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="DifficultyManager/DifficultyButton" to="DifficultyManager" method="_on_difficulty_button_pressed"]
