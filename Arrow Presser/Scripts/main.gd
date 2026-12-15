@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		timer_label.text = str(int(timer.time_left))
 	if is_game_ongoing:
 		current_time -= delta
-		timer_label.text = str(snapped(current_time, 0.1))
+		timer_label.text = "{0}/{1}".format([str(snapped(current_time, 0.1)), str(snapped(max_time, 0.1))])
 		if current_time <= 0:
 			end_game()
 
