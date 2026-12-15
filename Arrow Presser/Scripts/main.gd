@@ -35,3 +35,7 @@ func update_arrow_position() -> void:
 			new_arrow.scale = new_arrow.active_size
 		else:
 			new_arrow.scale = new_arrow.inactive_size
+
+
+func _on_button_pressed() -> void:
+	get_tree().create_timer(3)

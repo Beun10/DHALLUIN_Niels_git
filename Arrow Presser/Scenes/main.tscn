@@ -3,8 +3,20 @@
 [ext_resource type="Script" uid="uid://bj68unfnsfjia" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://bb1x54ng5gf2p" path="res://Scenes/arrow.tscn" id="2_bo1nx"]
 
-[node name="Node" type="Node" unique_id=399753992]
+[node name="Node" type="Control" unique_id=918275394]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_jjgbg")
 arrow = ExtResource("2_bo1nx")
 initial_arrow_position = Vector2(600, 400)
 arrow_position_offset = Vector2(100, 0)
+
+[node name="Button" type="Button" parent="." unique_id=58262085]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 635.0
+offset_bottom = 345.0
+text = "Start"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
