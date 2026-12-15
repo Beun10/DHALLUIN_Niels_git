@@ -6,6 +6,9 @@
 [sub_resource type="LabelSettings" id="LabelSettings_bo1nx"]
 font_size = 32
 
+[sub_resource type="LabelSettings" id="LabelSettings_8gbba"]
+font_size = 32
+
 [node name="Node" type="Control" unique_id=918275394]
 layout_mode = 3
 anchors_preset = 0
@@ -34,5 +37,13 @@ label_settings = SubResource("LabelSettings_bo1nx")
 
 [node name="Timer" type="Timer" parent="." unique_id=913173917]
 wait_time = 3.0
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=531394216]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 300.0
+offset_right = 465.0
+offset_bottom = 323.0
+label_settings = SubResource("LabelSettings_8gbba")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

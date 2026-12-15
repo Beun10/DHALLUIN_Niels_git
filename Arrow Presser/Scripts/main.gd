@@ -7,6 +7,7 @@ var arrow_list: Array = []
 @onready var button: Button = $Button
 @onready var timer_label: Label = $TimerLabel
 @onready var timer: Timer = $Timer
+@onready var score_label: Label = $ScoreLabel
 
 var is_game_starting: bool = false
 var is_game_ongoing: bool = false
@@ -14,6 +15,8 @@ var is_game_ongoing: bool = false
 @export var max_time: float
 var current_time: float
 @export var arrow_bonus_time: float
+
+var score: int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -36,6 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			arrow_list.remove_at(0)
 			add_arrow()
 			current_time = clampf(current_time+arrow_bonus_time, 0, max_time)
+			score += 1
+			score_label.text = str(score)
 
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
@@ -66,10 +71,12 @@ func end_game():
 	timer_label.text = ""
 	is_game_ongoing = false
 	button.visible = true
+	score = 0
 
 func _on_button_pressed() -> void:
 	is_game_starting = true
 	button.visible = false
+	score_label.text = ""
 	timer.start()
 	await timer.timeout
 	start_game()
