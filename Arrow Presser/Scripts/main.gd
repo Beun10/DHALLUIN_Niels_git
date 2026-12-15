@@ -4,11 +4,11 @@ extends Node
 var arrow_list: Array = []
 @export var initial_arrow_position: Vector2
 @export var arrow_position_offset: Vector2
+@onready var button: Button = $Button
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for i in range(0, 10):
-		add_arrow()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,10 +16,11 @@ func _process(delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	if arrow_list[0].handle_input():
-		arrow_list[0].queue_free()
-		arrow_list.remove_at(0)
-		add_arrow()
+	if arrow_list.size() > 0:
+		if arrow_list[0].handle_input():
+			arrow_list[0].queue_free()
+			arrow_list.remove_at(0)
+			add_arrow()
 
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
@@ -36,6 +37,12 @@ func update_arrow_position() -> void:
 		else:
 			new_arrow.scale = new_arrow.inactive_size
 
+func start_game():
+	button.visible = false
+	for i in range(0, 6):
+		add_arrow()
+	
 
 func _on_button_pressed() -> void:
-	get_tree().create_timer(3)
+	await get_tree().create_timer(2).timeout
+	start_game()
