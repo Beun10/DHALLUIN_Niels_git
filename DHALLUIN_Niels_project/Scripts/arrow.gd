@@ -1,6 +1,6 @@
 extends Node2D
 
-enum arrow_type { LEFT, RIGHT, UP, DOWN}
+enum ArrowType { LEFT, RIGHT, UP, DOWN}
 
 @onready var arrow: Node2D = $"."
 @onready var label: Label = $Label
@@ -14,7 +14,7 @@ enum arrow_type { LEFT, RIGHT, UP, DOWN}
 @export var despawning_duration: float
 
 var is_despawning: bool
-var type : arrow_type
+var type : ArrowType
 var despawning_timer : float
 
 # Called when the node enters the scene tree for the first time.
@@ -34,18 +34,18 @@ func _process(delta: float) -> void:
 	
 func spawn() -> void:
 	label = $Label
-	var random_number:int = randi_range(0, arrow_type.size()-1)
+	var random_number:int = randi_range(0, ArrowType.size()-1)
 	type = random_number
 	label.text = arrow_text[random_number]
 
 func handle_input() -> bool:
-	if  Input.is_action_just_pressed("Left") && type == arrow_type.LEFT:
+	if  Input.is_action_just_pressed("Left") && type == ArrowType.LEFT:
 		return true
-	if  Input.is_action_just_pressed("Right") && type == arrow_type.RIGHT:
+	if  Input.is_action_just_pressed("Right") && type == ArrowType.RIGHT:
 		return true
-	if  Input.is_action_just_pressed("Up") && type == arrow_type.UP:
+	if  Input.is_action_just_pressed("Up") && type == ArrowType.UP:
 		return true	
-	if  Input.is_action_just_pressed("Down") && type == arrow_type.DOWN:
+	if  Input.is_action_just_pressed("Down") && type == ArrowType.DOWN:
 		return true
 	return false
 
