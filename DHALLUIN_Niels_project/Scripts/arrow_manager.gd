@@ -10,7 +10,7 @@ var arrow_list: Array = []
 func _unhandled_input(event: InputEvent) -> void:
 	if arrow_list.size() > 0:
 		if arrow_list[0].handle_input():
-			arrow_list[0].queue_free()
+			arrow_list[0].despawn()
 			arrow_list.remove_at(0)
 			add_arrow()
 			main.update_score_and_time()
