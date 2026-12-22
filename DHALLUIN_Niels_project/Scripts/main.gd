@@ -46,7 +46,10 @@ func update_score_and_time():
 	current_time = clampf(current_time+difficulty.arrow_time_bonus*max_time, 0, max_time)
 	score += 1
 	score_label.text = str(score)
-	
+
+func wrong_input():
+	current_time -= difficulty.wrong_input_time_reduction
+
 func end_game():
 	arrow_manager.end_game()
 	timer_label.text = ""

@@ -18,6 +18,7 @@ difficulty_name = "EASY"
 initial_time = 3.0
 arrow_time_bonus = 0.3
 arrow_max_time_reduction = 0.01
+wrong_input_time_reduction = 0.1
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [sub_resource type="Resource" id="Resource_jjvhh"]
@@ -26,6 +27,7 @@ difficulty_name = "MEDIUM"
 initial_time = 2.5
 arrow_time_bonus = 0.25
 arrow_max_time_reduction = 0.015
+wrong_input_time_reduction = 0.2
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [sub_resource type="Resource" id="Resource_kry3j"]
@@ -34,6 +36,7 @@ difficulty_name = "HARD"
 initial_time = 2.0
 arrow_time_bonus = 0.2
 arrow_max_time_reduction = 0.02
+wrong_input_time_reduction = 0.3
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [node name="Node" type="Control" unique_id=918275394]
