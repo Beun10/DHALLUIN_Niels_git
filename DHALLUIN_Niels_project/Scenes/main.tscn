@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cexti2hvmkwd6" path="res://Scripts/difficulty_manager.gd" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://cgqgotakyeluc" path="res://Classes/DifficultyLevel.gd" id="4_jjvhh"]
 [ext_resource type="Script" uid="uid://b5yik8wuaoex8" path="res://Scripts/arrow_manager.gd" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://ciygog1amnhkk" path="res://Sprites/Square.png" id="6_21xkr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bo1nx"]
 font_size = 32
@@ -64,6 +65,19 @@ label_settings = SubResource("LabelSettings_bo1nx")
 
 [node name="Timer" type="Timer" parent="." unique_id=913173917]
 wait_time = 3.0
+
+[node name="TimerBar" type="TextureProgressBar" parent="." unique_id=1904752340]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 236.0
+offset_right = 728.0
+offset_bottom = 492.0
+scale = Vector2(1, 0.1)
+max_value = 1.0
+step = 0.01
+texture_under = ExtResource("6_21xkr")
+texture_progress = ExtResource("6_21xkr")
+tint_under = Color(0, 0, 0, 1)
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=531394216]
 layout_mode = 0

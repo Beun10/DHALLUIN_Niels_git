@@ -6,6 +6,7 @@ extends Node
 @onready var score_label: Label = $ScoreLabel
 @onready var difficulty_manager: Node = $DifficultyManager
 @onready var arrow_manager: Node = $ArrowManager
+@onready var timer_bar: TextureProgressBar = $TimerBar
 
 var is_game_starting: bool = false
 var is_game_ongoing: bool = false
@@ -29,6 +30,7 @@ func _process(delta: float) -> void:
 	if is_game_ongoing:
 		current_time -= delta
 		timer_label.text = "{0}/{1}".format([str(snapped(current_time, 0.1)), str(snapped(max_time, 0.1))])
+		timer_bar.value = current_time / max_time
 		if current_time <= 0:
 			end_game()
 
@@ -38,6 +40,7 @@ func start_game():
 	difficulty = difficulty_manager.difficulties[difficulty_manager.difficulty_index]
 	current_time = difficulty.initial_time
 	max_time = difficulty.initial_time
+	timer_bar.visible = true
 	for i in range(0, 6):
 		arrow_manager.add_arrow()
 
@@ -55,6 +58,7 @@ func end_game():
 	timer_label.text = ""
 	is_game_ongoing = false
 	button.visible = true
+	timer_bar.visible = false
 	score = 0
 	difficulty_manager.show_difficulty_settings()
 
