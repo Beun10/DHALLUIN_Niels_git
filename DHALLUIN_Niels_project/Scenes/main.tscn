@@ -15,28 +15,28 @@ font_size = 32
 [sub_resource type="Resource" id="Resource_8gbba"]
 script = ExtResource("4_jjvhh")
 difficulty_name = "EASY"
-initial_time = 3.0
+initial_time = 4.0
 arrow_time_bonus = 0.3
-arrow_max_time_reduction = 0.01
+arrow_max_time_reduction = 0.008
 wrong_input_time_reduction = 0.1
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [sub_resource type="Resource" id="Resource_jjvhh"]
 script = ExtResource("4_jjvhh")
 difficulty_name = "MEDIUM"
-initial_time = 2.5
+initial_time = 3.5
 arrow_time_bonus = 0.25
-arrow_max_time_reduction = 0.015
-wrong_input_time_reduction = 0.2
+arrow_max_time_reduction = 0.01
+wrong_input_time_reduction = 0.15
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [sub_resource type="Resource" id="Resource_kry3j"]
 script = ExtResource("4_jjvhh")
 difficulty_name = "HARD"
-initial_time = 2.0
+initial_time = 3.0
 arrow_time_bonus = 0.2
-arrow_max_time_reduction = 0.02
-wrong_input_time_reduction = 0.3
+arrow_max_time_reduction = 0.013
+wrong_input_time_reduction = 0.2
 metadata/_custom_type_script = "uid://cgqgotakyeluc"
 
 [node name="Node" type="Control" unique_id=918275394]
