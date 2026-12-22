@@ -1,12 +1,13 @@
 extends Node
  
-@onready var button: Button = $Button
-@onready var timer_label: Label = $TimerLabel
-@onready var timer: Timer = $Timer
-@onready var score_label: Label = $ScoreLabel
-@onready var difficulty_manager: Node = $DifficultyManager
+@onready var button: Button = $CanvasLayer/Button
+@onready var timer_label: Label = $CanvasLayer/TimerLabel
+@onready var timer: Timer = $CanvasLayer/Timer
+@onready var score_label: Label = $CanvasLayer/ScoreLabel
+@onready var difficulty_manager: Node = $CanvasLayer/DifficultyManager
 @onready var arrow_manager: Node = $ArrowManager
-@onready var timer_bar: TextureProgressBar = $TimerBar
+@onready var timer_bar: TextureProgressBar = $CanvasLayer/TimerBar
+
 
 var is_game_starting: bool = false
 var is_game_ongoing: bool = false

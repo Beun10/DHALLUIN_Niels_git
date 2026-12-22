@@ -47,31 +47,52 @@ script = ExtResource("1_jjgbg")
 max_time = 3.0
 arrow_bonus_time = 0.4
 
-[node name="Button" type="Button" parent="." unique_id=58262085]
-layout_mode = 0
-offset_left = 560.0
-offset_top = 300.0
-offset_right = 635.0
-offset_bottom = 345.0
-text = "Start"
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=103945240]
 
-[node name="TimerLabel" type="Label" parent="." unique_id=1055490030]
-layout_mode = 0
-offset_left = 575.0
-offset_top = 200.0
-offset_right = 615.0
-offset_bottom = 223.0
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=58262085]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -22.5
+offset_right = 37.5
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+metadata/_edit_use_anchors_ = true
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=1055490030]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -144.0
+offset_right = 20.0
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_bo1nx")
 
-[node name="Timer" type="Timer" parent="." unique_id=913173917]
+[node name="Timer" type="Timer" parent="CanvasLayer" unique_id=913173917]
 wait_time = 3.0
 
-[node name="TimerBar" type="TextureProgressBar" parent="." unique_id=1904752340]
-layout_mode = 0
-offset_left = 472.0
-offset_top = 236.0
-offset_right = 728.0
-offset_bottom = 492.0
+[node name="TimerBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1904752340]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -74.0
+offset_right = 128.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(1, 0.1)
 max_value = 1.0
 step = 0.01
@@ -79,19 +100,25 @@ texture_under = ExtResource("6_21xkr")
 texture_progress = ExtResource("6_21xkr")
 tint_under = Color(0, 0, 0, 1)
 
-[node name="ScoreLabel" type="Label" parent="." unique_id=531394216]
-layout_mode = 0
-offset_left = 425.0
-offset_top = 300.0
-offset_right = 465.0
-offset_bottom = 323.0
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=531394216]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -22.5
+offset_right = -86.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_8gbba")
 
-[node name="DifficultyManager" type="Node" parent="." unique_id=1605599099]
+[node name="DifficultyManager" type="Node" parent="CanvasLayer" unique_id=1605599099]
 script = ExtResource("3_8gbba")
 difficulties = Array[ExtResource("4_jjvhh")]([SubResource("Resource_8gbba"), SubResource("Resource_jjvhh"), SubResource("Resource_kry3j")])
 
-[node name="DifficultyButton" type="Button" parent="DifficultyManager" unique_id=1820218631]
+[node name="DifficultyButton" type="Button" parent="CanvasLayer/DifficultyManager" unique_id=1820218631]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -101,7 +128,7 @@ offset_bottom = -39.0
 grow_vertical = 2
 text = "Change Difficulty"
 
-[node name="DifficultyDescription" type="Label" parent="DifficultyManager" unique_id=515621860]
+[node name="DifficultyDescription" type="Label" parent="CanvasLayer/DifficultyManager" unique_id=515621860]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -116,5 +143,5 @@ arrow = ExtResource("2_bo1nx")
 initial_arrow_position = Vector2(600, 400)
 arrow_position_offset = Vector2(100, 0)
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="DifficultyManager/DifficultyButton" to="DifficultyManager" method="_on_difficulty_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/DifficultyManager/DifficultyButton" to="CanvasLayer/DifficultyManager" method="_on_difficulty_button_pressed"]
