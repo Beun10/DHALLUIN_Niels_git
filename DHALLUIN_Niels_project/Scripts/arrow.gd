@@ -38,16 +38,28 @@ func spawn() -> void:
 	type = random_number
 	sprite_2d.texture = arrow_icon[random_number]
 
-func handle_input() -> bool:
-	if  Input.is_action_just_pressed("Left") && type == ArrowType.LEFT:
-		return true
-	if  Input.is_action_just_pressed("Right") && type == ArrowType.RIGHT:
-		return true
-	if  Input.is_action_just_pressed("Up") && type == ArrowType.UP:
-		return true	
-	if  Input.is_action_just_pressed("Down") && type == ArrowType.DOWN:
-		return true
-	return false
+func handle_input() -> int:
+	if  Input.is_action_just_pressed("Left"): 
+		if type == ArrowType.LEFT:
+			return 1
+		else:
+			return 2
+	if  Input.is_action_just_pressed("Right"):
+			if type == ArrowType.RIGHT:
+				return 1
+			else:
+				return 2
+	if  Input.is_action_just_pressed("Up"):
+			if type == ArrowType.UP:
+				return 1
+			else:
+				return 2	
+	if  Input.is_action_just_pressed("Down"):
+			if type == ArrowType.DOWN:
+				return 1
+			else:
+				return 2
+	return 0
 
 func despawn() -> void:
 	is_despawning = true

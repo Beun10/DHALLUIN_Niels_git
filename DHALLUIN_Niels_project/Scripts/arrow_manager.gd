@@ -9,13 +9,16 @@ var arrow_list: Array = []
 
 func _unhandled_input(event: InputEvent) -> void:
 	if arrow_list.size() > 0:
-		if arrow_list[0].handle_input():
+		var input_pressed:int = arrow_list[0].handle_input()
+		if input_pressed == 1:
 			arrow_list[0].despawn()
 			arrow_list.remove_at(0)
 			add_arrow()
 			main.update_score_and_time()
-		else:
+		if input_pressed == 2:
 			main.wrong_input()
+		if input_pressed == 0:
+			pass
 
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
