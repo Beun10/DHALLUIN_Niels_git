@@ -17,8 +17,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			main.update_score_and_time()
 		if input_pressed == 2:
 			main.wrong_input()
-		if input_pressed == 0:
-			pass
 
 func add_arrow() -> void:
 	var new_arrow: Node = arrow.instantiate()
