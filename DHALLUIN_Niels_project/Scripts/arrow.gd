@@ -3,9 +3,9 @@ extends Node2D
 enum ArrowType { LEFT, RIGHT, UP, DOWN}
 
 @onready var arrow: Node2D = $"."
-@onready var label: Label = $Label
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
-@export var arrow_text: Array[String]
+@export var arrow_icon: Array[Texture]
 
 @export var active_size: Vector2
 @export var inactive_size: Vector2
@@ -33,10 +33,10 @@ func _process(delta: float) -> void:
 			arrow.queue_free()
 	
 func spawn() -> void:
-	label = $Label
+	sprite_2d = $Sprite2D
 	var random_number:int = randi_range(0, ArrowType.size()-1)
 	type = random_number
-	label.text = arrow_text[random_number]
+	sprite_2d.texture = arrow_icon[random_number]
 
 func handle_input() -> bool:
 	if  Input.is_action_just_pressed("Left") && type == ArrowType.LEFT:
