@@ -10,7 +10,7 @@ enum ArrowType { LEFT, RIGHT, UP, DOWN}
 @export var active_size: Vector2
 @export var inactive_size: Vector2
 
-@export var despawning_speed: float
+@export var despawning_total_distance: float
 @export var despawning_duration: float
 
 var is_despawning: bool
@@ -27,7 +27,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_despawning:
 		despawning_timer += delta
-		arrow.position.y -= despawning_speed * delta
+		arrow.position.y -= (despawning_total_distance / despawning_duration) * delta
 		arrow.scale = Vector2(active_size * (1 - (despawning_timer / despawning_duration))) 
 		if despawning_timer >= despawning_duration:
 			arrow.queue_free()

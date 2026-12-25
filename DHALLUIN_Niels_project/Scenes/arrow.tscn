@@ -12,7 +12,7 @@ script = ExtResource("1_h5x2m")
 arrow_icon = Array[Texture]([ExtResource("2_c32fr"), ExtResource("3_pu778"), ExtResource("4_q1mns"), ExtResource("5_m6ln3")])
 active_size = Vector2(1.8, 1.8)
 inactive_size = Vector2(1, 1)
-despawning_speed = -250.0
+despawning_total_distance = -250.0
 despawning_duration = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=905265052]
